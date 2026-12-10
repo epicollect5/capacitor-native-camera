@@ -1,0 +1,40 @@
+dist/docs.json
+  h_2231ff2aa93473 1-1744
+dist/esm/definitions.d.ts
+  h_2231ff2aa93473 1-898
+dist/esm/definitions.js
+  h_2231ff2aa93473 1-171
+dist/esm/definitions.js.map
+  h_2231ff2aa93473 1
+dist/esm/index.d.ts
+  h_2231ff2aa93473 1-4
+dist/esm/index.js
+  h_2231ff2aa93473 1-8
+dist/esm/index.js.map
+  h_2231ff2aa93473 1
+dist/esm/web.d.ts
+  h_2231ff2aa93473 1-33
+dist/esm/web.js
+  h_2231ff2aa93473 1-510
+dist/esm/web.js.map
+  h_2231ff2aa93473 1
+dist/plugin.cjs.js
+  h_2231ff2aa93473 1-688
+dist/plugin.cjs.js.map
+  h_2231ff2aa93473 1
+dist/plugin.js
+  h_2231ff2aa93473 1-691
+dist/plugin.js.map
+  h_2231ff2aa93473 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c3d3e3c493f3416e374c9a6c1a69ed1a19fa7a14",
+  "prompts": {},
+  "humans": {
+    "h_2231ff2aa93473": {
+      "author": "Mirko <mirko.menegazzo@gmail.com>"
+    }
+  }
+}
