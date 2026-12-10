@@ -88,7 +88,6 @@ public class LegacyCameraFlow {
     private boolean isSaved = false;
     private ActivityResultLauncher<PickVisualMediaRequest> pickMultipleMedia = null;
     private ActivityResultLauncher<PickVisualMediaRequest> pickMedia = null;
-    private PluginCall pendingCall = null;
     private final Executor executor = Executors.newSingleThreadExecutor();
 
     private final AtomicInteger mNextLocalRequestCode = new AtomicInteger();
@@ -355,63 +354,40 @@ public class LegacyCameraFlow {
                     new PickVisualMediaRequest.Builder().setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE).build()
                 );
             } else {
-                pendingCall = call;
                 //register() delivers a pending result synchronously, before it
-                //returns the launcher: these flags let this call tell that apart
-                //from a normal pick (ionic-team/capacitor-camera#75)
+                //returns the launcher (ionic-team/capacitor-camera#75). That
+                //result belongs to a session destroyed while the picker was
+                //open: the app has restarted and the entry is gone, so attaching
+                //it to this new call would attach an old photo to a new entry.
+                //Drop it and open the picker instead.
                 final boolean[] registering = { true };
-                final boolean[] delivered = { false };
-                final boolean[] deliveredCancel = { false };
                 if (pickMedia == null) {
                     pickMedia = registerActivityResultLauncher(new ActivityResultContracts.PickVisualMedia(), (uri) -> {
-                        delivered[0] = true;
-                        if (uri == null) {
-                            if (registering[0]) {
-                                //stale pending cancel: do not fail the new call
-                                deliveredCancel[0] = true;
-                            } else {
-                                pendingCall = null;
-                                call.reject(USER_CANCELLED);
-                            }
+                        if (registering[0]) {
                             return;
                         }
-                        handlePickedUri(uri);
+                        if (uri != null) {
+                            imagePickedContentUri = uri;
+                            //decode, compress and write off the main thread:
+                            //a large gallery image takes seconds otherwise
+                            executor.execute(() -> processPickedImage(uri, call));
+                        } else {
+                            call.reject(USER_CANCELLED);
+                        }
+                        if (pickMedia != null) {
+                            pickMedia.unregister();
+                            pickMedia = null;
+                        }
                     });
                 }
                 registering[0] = false;
-                if (delivered[0]) {
-                    //the pending result was consumed during register(): this
-                    //launcher was never launched, so release it and never
-                    //reopen the picker on top of the returning user
-                    if (pickMedia != null) {
-                        pickMedia.unregister();
-                        pickMedia = null;
-                    }
-                    if (deliveredCancel[0]) {
-                        openPhotos(call);
-                    }
-                    return;
-                }
                 pickMedia.launch(
                     new PickVisualMediaRequest.Builder().setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE).build()
                 );
             }
         } catch (ActivityNotFoundException ex) {
-            pendingCall = null;
             call.reject(NO_PHOTO_ACTIVITY_ERROR);
         }
-    }
-
-    private void handlePickedUri(Uri uri) {
-        PluginCall call = pendingCall;
-        pendingCall = null;
-        if (call == null) {
-            return;
-        }
-        imagePickedContentUri = uri;
-        //decode, compress and write off the main thread: a large gallery
-        //image takes seconds otherwise
-        executor.execute(() -> processPickedImage(uri, call));
     }
 
     public void processCameraImage(PluginCall call, ActivityResult result) {
