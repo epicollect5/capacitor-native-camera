@@ -25,14 +25,14 @@ then we take their fixes and own this code afterwards.
 Installed from this repository by tag:
 
 ```json
-"@epicollect5/capacitor-native-camera": "github:epicollect5/capacitor-native-camera#v9.0.1-ec5.3"
+"@epicollect5/capacitor-native-camera": "github:epicollect5/capacitor-native-camera#v9.0.1-ec5.4"
 ```
 
 ## Changes on top of upstream v9.0.1
 
 | Change | Why |
 | --- | --- |
-| `fix(android): handle pending photo picker result after activity restart` | Fixes the NPE in `LegacyCameraFlow.openPhotos` ([upstream #75](https://github.com/ionic-team/capacitor-camera/issues/75)). When the process is killed while the picker is open, the pending result is re-delivered synchronously by `register()` on the next call, before the launcher field is assigned. The callback now handles that case: it consumes the result, does not reopen the picker and never calls `unregister()` on a null launcher. Gallery processing also runs on the plugin executor instead of the main thread. |
+| `fix(android): handle pending photo picker result after activity restart` | Fixes the NPE in `LegacyCameraFlow.openPhotos` ([upstream #75](https://github.com/ionic-team/capacitor-camera/issues/75)). When the process is killed while the picker is open, the pending result is re-delivered synchronously by `register()` on the next call, before the launcher field is assigned. The callback now drops that stale result (it belongs to a destroyed session and could attach an old photo to a new entry), opens the picker for the new call, and never calls `unregister()` on a null launcher. Gallery processing also runs on the plugin executor instead of the main thread. |
 | `perf(android): downsample camera capture before decoding` | `processCameraImage` decoded the full-resolution capture into a bitmap before resizing it. It now does a bounds pass with `inSampleSize` against the requested width/height, on the executor, and recycles the bitmap. Related to [upstream #76](https://github.com/ionic-team/capacitor-camera/issues/76) and PR [#91](https://github.com/ionic-team/capacitor-camera/pull/91). |
 
 ## What we deliberately do not change
