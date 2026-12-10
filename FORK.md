@@ -11,8 +11,14 @@ Each patch is its own commit on top of the upstream tag:
 
 1. `fix(android): handle pending photo picker result after activity restart`
 2. `perf(android): downsample camera capture before decoding`
+3. `fix(ios): align the podspec name with the package name`
 
-Both are Android-only and confined to `LegacyCameraFlow.java`.
+The first two are Android-only and confined to `LegacyCameraFlow.java`. The third
+renames the podspec to `Epicollect5CapacitorNativeCamera`: Capacitor derives the
+CocoaPods pod name from the npm package name, so a renamed package needs a
+matching podspec.
+
+Current tag: `v9.0.1-ec5.2`.
 
 ## Merge policy
 
