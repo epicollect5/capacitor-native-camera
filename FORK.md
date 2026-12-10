@@ -12,13 +12,16 @@ Each patch is its own commit on top of the upstream tag:
 1. `fix(android): handle pending photo picker result after activity restart`
 2. `perf(android): downsample camera capture before decoding`
 3. `fix(ios): align the podspec name with the package name`
+4. `build: ship the compiled dist for github installs`
 
 The first two are Android-only and confined to `LegacyCameraFlow.java`. The third
 renames the podspec to `Epicollect5CapacitorNativeCamera`: Capacitor derives the
 CocoaPods pod name from the npm package name, so a renamed package needs a
-matching podspec.
+matching podspec. The fourth commits the compiled `dist/` (gitignored upstream):
+installing from GitHub does not run a build, and the other Epicollect5 forks
+ship their dist the same way.
 
-Current tag: `v9.0.1-ec5.2`.
+Current tag: `v9.0.1-ec5.3`.
 
 ## Merge policy
 

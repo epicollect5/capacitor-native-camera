@@ -25,7 +25,7 @@ then we take their fixes and own this code afterwards.
 Installed from this repository by tag:
 
 ```json
-"@epicollect5/capacitor-native-camera": "github:epicollect5/capacitor-native-camera#v9.0.1-ec5.2"
+"@epicollect5/capacitor-native-camera": "github:epicollect5/capacitor-native-camera#v9.0.1-ec5.3"
 ```
 
 ## Changes on top of upstream v9.0.1
