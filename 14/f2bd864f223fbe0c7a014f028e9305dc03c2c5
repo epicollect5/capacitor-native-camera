@@ -1,0 +1,14 @@
+android/src/main/java/com/capacitorjs/plugins/camera/LegacyCameraFlow.java
+  h_2231ff2aa93473 358-388,390-394,400,405-416,423-443,445-452,454-469
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "14f2bd864f223fbe0c7a014f028e9305dc03c2c5",
+  "prompts": {},
+  "humans": {
+    "h_2231ff2aa93473": {
+      "author": "Mirko <mirko.menegazzo@gmail.com>"
+    }
+  }
+}
