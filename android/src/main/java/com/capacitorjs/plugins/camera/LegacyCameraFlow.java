@@ -420,18 +420,53 @@ public class LegacyCameraFlow {
             call.reject(IMAGE_PROCESS_NO_FILE_ERROR);
             return;
         }
-        // Load the image as a Bitmap
-        File f = new File(imageFileSavePath);
-        BitmapFactory.Options bmOptions = new BitmapFactory.Options();
-        Uri contentUri = Uri.fromFile(f);
-        Bitmap bitmap = BitmapFactory.decodeFile(imageFileSavePath, bmOptions);
+        final String filePath = imageFileSavePath;
+        final int targetWidth = settings.getWidth();
+        final int targetHeight = settings.getHeight();
+        //decode, compress and write off the main thread: the full capture used
+        //to be decoded synchronously inside the activity callback
+        executor.execute(() -> {
+            Uri contentUri = Uri.fromFile(new File(filePath));
+            Bitmap bitmap = decodeSampledBitmap(filePath, targetWidth, targetHeight);
+            try {
+                if (bitmap == null) {
+                    call.reject(USER_CANCELLED);
+                    return;
+                }
+                returnResult(call, bitmap, contentUri);
+            } finally {
+                if (bitmap != null && !bitmap.isRecycled()) {
+                    bitmap.recycle();
+                }
+            }
+        });
+    }
 
-        if (bitmap == null) {
-            call.reject(USER_CANCELLED);
-            return;
+    private Bitmap decodeSampledBitmap(String path, int targetWidth, int targetHeight) {
+        BitmapFactory.Options bounds = new BitmapFactory.Options();
+        bounds.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(path, bounds);
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inSampleSize = calculateInSampleSize(bounds, targetWidth, targetHeight);
+        return BitmapFactory.decodeFile(path, options);
+    }
+
+    //power-of-two downsampling aimed at twice the requested size: the final
+    //scaling still happens with quality in ImageUtils.resize, but the
+    //full-resolution bitmap is never allocated
+    private int calculateInSampleSize(BitmapFactory.Options options, int targetWidth, int targetHeight) {
+        int width = options.outWidth;
+        int height = options.outHeight;
+        if (width <= 0 || height <= 0) {
+            return 1;
         }
-
-        returnResult(call, bitmap, contentUri);
+        int maxWidth = targetWidth > 0 ? targetWidth * 2 : width;
+        int maxHeight = targetHeight > 0 ? targetHeight * 2 : height;
+        int inSampleSize = 1;
+        while (width / inSampleSize > maxWidth || height / inSampleSize > maxHeight) {
+            inSampleSize *= 2;
+        }
+        return inSampleSize;
     }
 
     public void processPickedImage(PluginCall call, ActivityResult result) {
