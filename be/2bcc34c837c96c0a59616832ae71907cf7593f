@@ -1,0 +1,16 @@
+Epicollect5CapacitorNativeCamera.podspec
+  h_2231ff2aa93473 6
+package.json
+  h_2231ff2aa93473 16,48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "be2bcc34c837c96c0a59616832ae71907cf7593f",
+  "prompts": {},
+  "humans": {
+    "h_2231ff2aa93473": {
+      "author": "Mirko <mirko.menegazzo@gmail.com>"
+    }
+  }
+}
