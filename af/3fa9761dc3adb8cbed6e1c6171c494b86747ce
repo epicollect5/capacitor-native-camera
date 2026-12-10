@@ -1,0 +1,16 @@
+FORK.md
+  h_2231ff2aa93473 15,20-22,24
+README.md
+  h_2231ff2aa93473 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "af3fa9761dc3adb8cbed6e1c6171c494b86747ce",
+  "prompts": {},
+  "humans": {
+    "h_2231ff2aa93473": {
+      "author": "Mirko <mirko.menegazzo@gmail.com>"
+    }
+  }
+}
