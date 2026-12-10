@@ -1,0 +1,31 @@
+# Fork log
+
+Upstream: https://github.com/ionic-team/capacitor-camera
+Base: `v9.0.1` (`7177ee1bd4e5a3dd8f4f45973328c7b2eb4efe3f`)
+Branch: `ec5/legacy-camera`
+Pinned by the app as: `github:epicollect5/capacitor-native-camera#<tag>`
+
+## Patch set
+
+Each patch is its own commit on top of the upstream tag:
+
+1. `fix(android): handle pending photo picker result after activity restart`
+2. `perf(android): downsample camera capture before decoding`
+
+Both are Android-only and confined to `LegacyCameraFlow.java`.
+
+## Merge policy
+
+- Merge upstream 9.x tags after device QA; one merge per upstream release.
+- Keep the patch commits unmerged, so a merge conflict is always visible against
+  the base tag.
+- Do not merge a major that removes the legacy flow. At that point, port fixes by
+  diffing `git diff <base> <new-tag> -- <paths we use>` (mostly shared helpers,
+  manifest, gradle and build settings) and record it below.
+- The app side pins an exact tag; never depend on a branch.
+
+## Merge log
+
+| Date | Upstream ref | Result |
+| --- | --- | --- |
+| 2026-12-10 | v9.0.1 | Fork base |
